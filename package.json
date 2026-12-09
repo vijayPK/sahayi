@@ -1,0 +1,38 @@
+{
+  "name": "sahayi-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node scripts/migrate.js",
+    "migrate:status": "node scripts/migrate.js --status",
+    "seed:categories": "node scripts/seed-categories.js",
+    "jobs:generate-occurrences": "node scripts/generate-occurrences.js",
+    "devices:encrypt-legacy-tokens": "node scripts/encrypt-device-tokens.js",
+    "worker:notifications": "node scripts/notification-worker.js",
+    "test": "node --test test/*.test.js",
+    "test:integration": "node --test test/database.integration.test.js test/jobs.integration.test.js test/notifications.integration.test.js",
+    "lint": "node --check src/app.js && node --check src/config.js && node --check src/db.js && node --check src/migrations.js && node --check src/seeds.js && node --check src/server.js && node --check src/middleware/error-handler.js && node --check src/routes/api.js && node --check src/auth/errors.js && node --check src/auth/validation.js && node --check src/auth/repository.js && node --check src/auth/email.js && node --check src/auth/rate-limit.js && node --check src/auth/middleware.js && node --check src/auth/mobile-verification.js && node --check src/auth/service.js && node --check src/auth/routes.js && node --check src/jobs/config.js && node --check src/jobs/repository.js && node --check src/jobs/validation.js && node --check src/jobs/occurrences.js && node --check src/jobs/service.js && node --check src/jobs/routes.js && node --check src/notifications/config.js && node --check src/notifications/device-token-crypto.js && node --check src/notifications/fcm.js && node --check src/notifications/repository.js && node --check src/notifications/service.js && node --check src/notifications/routes.js && node --check src/notifications/worker.js && node --check scripts/migrate.js && node --check scripts/seed-categories.js && node --check scripts/generate-occurrences.js && node --check scripts/encrypt-device-tokens.js && node --check scripts/notification-worker.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "firebase-admin": "^13.0.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.16.3",
+    "pino-http": "^10.5.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.4"
+  },
+  "overrides": {
+    "@firebase/database-compat": "2.0.0"
+  }
+}
